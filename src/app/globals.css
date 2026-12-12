@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  --brand-navy: #14223F;
+  --brand-navy-deep: #0E1930;
+  --brand-gold: #F5A500;
+  --brand-gold-hover: #FFBA26;
+  --brand-cream: #FFF6E2;
+  --brand-grey: #F3F4F6;
+  --brand-ink: #182033;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #182033;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* 3D Perspective Containers */
+.perspective-stage {
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* GPU-friendly animation hints */
+[data-fly],
+[data-fly-card] {
+  will-change: transform, opacity;
+}
+
+/* Hardcover realistic spine & paper texture */
+.book-cover-grain {
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.08) 0%, transparent 52%),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 35%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+.book-pages-edge {
+  background: repeating-linear-gradient(
+    90deg,
+    #f5efe0 0px,
+    #f5efe0 2px,
+    #e5dcc8 2px,
+    #e5dcc8 3px
+  );
+}
+
+.book-pages-bottom {
+  background: repeating-linear-gradient(
+    0deg,
+    #efe7d4 0px,
+    #efe7d4 2px,
+    #dfd5be 2px,
+    #dfd5be 3px
+  );
+}
+
+/* Checkmark stroke draw animation for Thank-You page */
+@keyframes checkDraw {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ringPop {
+  0% {
+    transform: scale(0.75);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-check-draw {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: checkDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+
+.animate-ring-pop {
+  animation: ringPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-check-draw,
+  .animate-ring-pop {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
