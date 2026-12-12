@@ -49,9 +49,6 @@ export function Navbar() {
             <a href="#roadmap" className="transition hover:text-[#14223F]">
               Roadmap
             </a>
-            <a href="#preview" className="transition hover:text-[#14223F]">
-              Look Inside
-            </a>
             <a href="#faq" className="transition hover:text-[#14223F]">
               FAQ
             </a>
