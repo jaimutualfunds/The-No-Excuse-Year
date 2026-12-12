@@ -46,9 +46,6 @@ export function Navbar() {
             aria-label="Primary navigation"
             className="hidden items-center gap-7 text-sm font-semibold text-[#182033]/80 lg:flex"
           >
-            <a href="#chapters" className="transition hover:text-[#14223F]">
-              12 Plans
-            </a>
             <a href="#roadmap" className="transition hover:text-[#14223F]">
               Roadmap
             </a>
